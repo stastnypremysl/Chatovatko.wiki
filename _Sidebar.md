@@ -1,4 +1,7 @@
-# Table of content
+# User documentation
+1. [README.md](https://github.com/stastnypremysl/Chatovatko/blob/master/README.md)
+# Developer documentation
+1. [Home](https://github.com/stastnypremysl/Chatovatko/wiki)
 1. [Basic concepts of application](https://github.com/stastnypremysl/Chatovatko/wiki/Basic-concepts-of-application)
 1. [Packages description](https://github.com/stastnypremysl/Chatovatko/wiki/Packages-description)
 1. [Protocol documentation](https://github.com/stastnypremysl/Chatovatko/wiki/Protocol-documentation)
