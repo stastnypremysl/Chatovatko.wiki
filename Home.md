@@ -7,5 +7,5 @@ The wiki itself works as developers documentation. If you are looking for user m
 1. Protocol documentation
 1. Server-side database
 1. Client-side database
-1. Offline update and delete methods
-1. Online update and delete methods
+1. Offline post methods
+1. Online post methods
