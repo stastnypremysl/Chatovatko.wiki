@@ -3,7 +3,7 @@ The wiki itself works as developers documentation. If you are looking for user m
 
 # Table of content
 1. Basic concepts of application
-1. Packages descripion
+1. Packages description
 1. Protocol documentation
 1. Server-side database
 1. Client-side database
