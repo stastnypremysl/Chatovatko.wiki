@@ -1,10 +1,8 @@
-The main purpuse of application is to deliver solution for secure chatting, where you can be sure your messages will remain private even if server will be misused.
+The application has been designed for providing real privacy to it's users. There are many security layers, which may make leakage of sended messages during transmission between users impossible.
 
-# Function overview
-* End-to-end encryption
-* Backuping conversations to server
-* On live chatting (chat, where messages are not sended, but chat textbox is cloned to recepient)
-* Multiplatform client app (Windows, Android, iOS)
-* Multiplatform server app (Windows, Linux)
+Server and user has it's own p12 certificate. Server and user can use their own certificates, but by default there are generated certificates with RSA 4096 key.
+
+After registration and first connection, client's and server's are verified during each handshake. (inicialization part of connection)
 
 # Server side
+Server is verify
