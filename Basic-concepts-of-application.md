@@ -4,5 +4,12 @@ Server and user has it's own p12 certificate. Server and user can use their own 
 
 After registration and first connection, client's and server's are verified during each handshake. (inicialization part of connection)
 
-# Server side
-Server is verify
+## Server functions
+A server primary function is backuping and distribution of
+* User list and their public certificates
+* Encrypted AES keys and their signs
+* Trust relationships
+* Encrypted messages
+
+Server also provides tcp tunnel service for on live communication with low latency.
+
