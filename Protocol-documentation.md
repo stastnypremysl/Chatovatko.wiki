@@ -21,8 +21,13 @@ First of all, a client opens the TCP tunnel at port `8471` TLS 1.2 handshake is 
 
 Now, the client and server are authenticated. Server verifies if the public certificate has been already registred to server and if not, it tries to register the user. The server also register the new client when it is connected first time. When an error occures, it is send back to user and the connection is terminated. Then server sends back informations about the client and the user. (like client id, user id, user name,...)
 
-After that client becomes a master of connection and can send one of these commands:
-
+After that client becomes a master of connection and can send one of these commands (`int`):
+### TRUST_CONTACT
+### UNTRUST_CONTACT
+### PULL
+### PUSH
+### END_CONNECTION
+After this command, the connection is terminated.
 
 ## On live protocol
 The protocol haven't been implemented yet, but there are plans. It will be used for open direct connection between clients through server for fast transmission of changes of written text.
