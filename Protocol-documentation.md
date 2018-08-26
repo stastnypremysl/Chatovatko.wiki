@@ -28,7 +28,7 @@ When the client doesn't have saved AES key for sending, 1 (`int`) is sended, a n
 ### UNTRUST_CONTACT
 Client sends user id of user, who is wanted to be distrustificate.
 ### SEARCH_CONTACT
-Client sends Json capsula with UserId, UserName or Certificate hash. Server returns capsula with information about user (if found).
+Client sends Json capsula with user id, user name or certificate hash. Server returns capsula with information about user (if found).
 ### PULL
 ### PUSH
 ### END_CONNECTION
