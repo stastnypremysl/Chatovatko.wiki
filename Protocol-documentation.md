@@ -17,9 +17,11 @@ Client opens an unencrypted TCP tunnel at port `8470`. Then server sends basic i
 ## Godot protocol
 This is the main protocol of the application. 
 
-First of all, a client opens the TCP tunnel at port `8471` TLS 1.2 handshake is initiated and server autheticated. Then the server receives client's public certificate, generates 32 random bytes, encrypt them using the public key a sends them to the client. The client sends decrypted bytes back and the server verifies the sequence. If the sequance is not equal, the server sends back Json with error and closes the connection.
+First of all, a client opens the TCP tunnel at port `8471` TLS 1.2 handshake is initiated and server autheticated. Then the server receives Json capsula with client's public certificate and other possible useful informations (like username), generates 32 random bytes, encrypt them using the public key a sends them to the client. The client sends decrypted bytes back and the server verifies the sequence. If the sequance is not equal, the server sends back Json with error and closes the connection.
 
-Now, the client and server are authenticated.
+Now, the client and server are authenticated. Server verifies if the public certificate has been already registred to server and if not, it tries to register the user. When an error occures, it is send back to user and the connection is terminated.
+
+
 
 ## On live protocol
 The protocol haven't been implemented yet, but there are plans. It will be used for open direct connection between clients through server for fast transmission of changes of written text.
