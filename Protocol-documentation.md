@@ -19,7 +19,7 @@ This is the main protocol of the application.
 
 First of all, a client opens the TCP tunnel at port `8471` TLS 1.2 handshake is initiated and server autheticated. Then the server receives Json capsula with client's public certificate and other possible useful informations (like username), generates 32 random bytes, encrypt them using the public key a sends them to the client. The client sends decrypted bytes back and the server verifies the sequence. If the sequance is not equal, the server sends back Json with error and closes the connection.
 
-Now, the client and server are authenticated. Server verifies if the public certificate has been already registred to server and if not, it tries to register the user. The server also register the new client when it is connected first time. When an error occures, it is send back to user and the connection is terminated. Then server sends back informations about client and user. (like client id, user id, user name,...)
+Now, the client and server are authenticated. Server verifies if the public certificate has been already registred to server and if not, it tries to register the user. The server also register the new client when it is connected first time. When an error occures, it is send back to user and the connection is terminated. Then server sends back informations about the client and the user. (like client id, user id, user name,...)
 
 
 
