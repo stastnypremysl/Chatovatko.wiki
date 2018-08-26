@@ -21,9 +21,12 @@ First of all, a client opens the TCP tunnel at port `8471` TLS 1.2 handshake is 
 
 Now, the client and server are authenticated. Server verifies if the public certificate has been already registred to server and if not, it tries to register the user. The server also register the new client when is connected first time. When an error occures, it is send back to user and the connection is terminated. If everything is ok, the server sends back informations about the client and the user. (like client id, user id, user name,...)
 
-After that client becomes a master of connection and can send one of these commands (`int`):
+After that client becomes a master of connection and can send these commands (`int`):
 ### TRUST_CONTACT
+Client sends user id of user, who is wanted to be trustificate. 
+When the client doesn't have saved AES key for sending, 1 (`int`) is sended, a new AES key is generated, encrypted and signed by public key of recepient and send to server by client. Otherwise 0 (`int`) is sended.
 ### UNTRUST_CONTACT
+### SEARCH_CONTACT
 ### PULL
 ### PUSH
 ### END_CONNECTION
