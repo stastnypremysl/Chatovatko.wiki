@@ -26,7 +26,9 @@ After that client becomes a master of connection and can send these commands (`i
 Client sends user id of user, who is wanted to be trustificate. 
 When the client doesn't have saved AES key for sending, 1 (`int`) is sended, a new AES key is generated, encrypted and signed by public key of recepient and send to server by client. Otherwise 0 (`int`) is sended.
 ### UNTRUST_CONTACT
+Client sends user id of user, who is wanted to be distrustificate.
 ### SEARCH_CONTACT
+
 ### PULL
 ### PUSH
 ### END_CONNECTION
