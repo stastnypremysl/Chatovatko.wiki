@@ -15,12 +15,13 @@ This protocol is for sending basic information about server to unregistered clie
 Client opens an unencrypted TCP tunnel at port `8470`. Then server sends basic information in Json class and closes the connection.
 
 ## Godot protocol
-This is the main protocol of the application. 
+This is the main protocol of the application.
 
 First of all, a client opens the TCP tunnel at port `8471` TLS 1.2 handshake is initiated and server autheticated. Then the server receives Json capsula with client's public certificate and other possible useful informations (like username), generates 32 random bytes, encrypt them using the public key a sends them to the client. The client sends decrypted bytes back and the server verifies the sequence. If the sequance is not equal, the server sends back Json with error and closes the connection.
 
 Now, the client and server are authenticated. Server verifies if the public certificate has been already registred to server and if not, it tries to register the user. The server also register the new client when it is connected first time. When an error occures, it is send back to user and the connection is terminated. Then server sends back informations about the client and the user. (like client id, user id, user name,...)
 
+After that client becomes a master of connection and can send one of these commands:
 
 
 ## On live protocol
@@ -31,4 +32,4 @@ First of all, client opens TCP connection at `8472`. After TLS 1.2 handshake and
 When the second client connects, the server sends them both 2 (`int`), and pipe their tunnels.
 
 ### Direct communication between clients
-Both clients sends 1 (`int`) and their text via implemented function every 20 ms. The connection is terminated, when client one of clients sends 0 (`int`).
+Both clients sends 1 (`int`) and their text encrypted by their AES keys via implemented function every 20 ms. The connection is terminated, when client one of clients sends 0 (`int`).
