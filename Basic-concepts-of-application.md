@@ -11,7 +11,9 @@ A server primary function is backuping and distribution of
 * Trust relationships
 * Encrypted messages
 
-Server also provides tcp tunnel service for on live communication with low latency.
+Server also provides tcp tunnel service for on live communication with low latency. 
+
+For purely technical reasons server keeps database of clients and which messages have they already downloaded. 
 
 ## Client
 Client gets and save almost all information to server in form of encrypted blob messages. Server never know, what they are about.
