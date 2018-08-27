@@ -7,6 +7,7 @@ If you are considering, you would contribute, please read [`CONTRIBUTING.md`](ht
 1. Home
 1. [Basic concepts of application](https://github.com/stastnypremysl/Chatovatko/wiki/Basic-concepts-of-application)
 1. [Packages description](https://github.com/stastnypremysl/Chatovatko/wiki/Packages-description)
+1. [Encoding](https://github.com/stastnypremysl/Chatovatko/wiki/Encoding)
 1. [Protocol documentation](https://github.com/stastnypremysl/Chatovatko/wiki/Protocol-documentation)
 1. [Server-side database](https://github.com/stastnypremysl/Chatovatko/wiki/Server-side-database)
 1. [Client-side database](https://github.com/stastnypremysl/Chatovatko/wiki/Client-side-database)
