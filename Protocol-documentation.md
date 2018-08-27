@@ -44,4 +44,4 @@ First of all, client opens TCP connection at `8472`. After TLS 1.2 handshake and
 When the second client connects, the server sends them both 2 (`int`), and pipe their tunnels.
 
 ### Direct communication between clients
-Both clients sends 1 (`int`) and their text encrypted by their AES keys via implemented function every 20 ms. The connection is terminated, when client one of clients sends 0 (`int`).
+Both clients sends 1 (`int`) and their text encrypted by their AES keys via implemented function each time, the change has been done. The connection is terminated, when client one of clients sends 0 (`int`).
