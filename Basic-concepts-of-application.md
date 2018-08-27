@@ -19,3 +19,7 @@ Client gets and save almost all information to server in form of encrypted blob 
 When client connects, all blob messages are **chronologically** downloaded and parsed. Almost all changes generates new blob message, which is self-sended and sended to receiver (if there is some).
 
 Blob messages has 2 ids. One private and one public (on the server). Most of them can be deleted, but some of them are "chaining", and can't be deleted without risking data consistency.
+
+The blob message can be send to anyone, who is trusted by your client, but it will be received only if the receiver trusts you and you have nessasary permissions for the type of message.
+
+There are 2 types of AES keys for each user. For sending and for receiving. Generated keys are encrypted and signed by RSA and sended to server. After that, they are downloaded by receiver.
