@@ -13,3 +13,8 @@ A server primary function is backuping and distribution of
 
 Server also provides tcp tunnel service for on live communication with low latency.
 
+## Client
+Client gets and save almost all information to server in form of encrypted blob messages. Server never know, what they are about.
+
+When client connects, all blob messages are **chronologically** downloaded and parsed. Almost all changes generates new blob message, which is self-sended and sended to receiver (if there is some).
+
