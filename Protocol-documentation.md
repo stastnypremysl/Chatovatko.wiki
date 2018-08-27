@@ -30,7 +30,7 @@ Client sends user id of user, who is wanted to be distrustificate.
 ### SEARCH_CONTACT
 Client sends Json capsula with user id, user name or certificate hash. Server returns capsula with information about user (if found).
 ### PULL
-Client sends Json file with list of users, whose AES keys for receiving are wanted. After that, server sends list of users, whose AES keys are available and will be sended, and list of meta blob messages. Then the keys and blob messages are sended.
+Client sends Json file with list of users, whose AES keys for receiving are wanted. After that, server sends list of users, whose AES keys are available and will be sended, and list of meta blob messages (their public ids and sender ids). Then the keys and blob messages are sended.
 ### PUSH
 
 ### END_CONNECTION
