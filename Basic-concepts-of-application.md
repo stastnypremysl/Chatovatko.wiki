@@ -27,3 +27,5 @@ The blob message can be send to anyone, who is trusted by your client, but it wi
 There are 2 types of AES keys for each user. For sending and for receiving. Generated keys are encrypted and signed by RSA and sended to server. After that, they are downloaded by receiver.
 
 ## Security
+## Remarks
+All Json serializations are made by [Json.NET](https://www.newtonsoft.com/jsonschema/help/html/Introduction.htm). See their documentation for details please.
