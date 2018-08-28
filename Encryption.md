@@ -10,7 +10,7 @@ These informations are used only if client connects first time. If bad UserName 
 #### Client's ClientId
 When server provides bad ClientId, there can be conflicts in MessagesThreadId between two different clients. So client stops working, but no real security risk at all.
 #### AES keys
-All AES keys are encrypted by receiver's X509 certificate and signed by sender's X509 certificate. It means, the server is not able to falsificate them. It can only deny to send it to you.
+All AES keys are encrypted by receiver's X509 certificate and signed by sender's X509 certificate. It means, the server is not able to falsificate them. The only thing, it can really do, is deny to send it to client.
 #### Informations about searched user (UserId, UserName, PemCertificate)
 
 #### Blob messages (SenderId, PublicId, content)
