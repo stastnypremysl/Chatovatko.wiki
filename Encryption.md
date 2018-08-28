@@ -29,6 +29,9 @@ First, S is written to stream and after that E.
 ##### DecryptAndVerify
 S and E are read from stream. S is verified and exception is thrown, if there is an error. E is decrypted and returned.
 
+##### Pure encrypt and decrypt
+There are implemented pure encrypt and decrypt functions using OaepSHA256 padding. They are used during server-client authentication.
+
 ### Client download analysis
 For prove of security, we must analyse which informations client downloads, and argue about its safety.
 #### Client's UserName and UserId
