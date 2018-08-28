@@ -28,6 +28,3 @@ There are 2 types of AES keys for each user. For sending and for receiving. Gene
 
 ## Security
 Application provides 2 security layers. The first one is provided by server-client autentication, authorization and connection encryption. But even if the first one fails (for example by secret server misuse), the architecture of application guarantee security and privacy. See [Encryption](https://github.com/stastnypremysl/Chatovatko/wiki/Encryption) for details.
-
-## Remarks
-All Json serializations are made by [Json.NET](https://www.newtonsoft.com/jsonschema/help/html/Introduction.htm). See their documentation for details please.
