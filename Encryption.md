@@ -10,8 +10,13 @@ Let's have user A and B. A and B haven't communicated on server to each other, b
 A must download information about B (UserName, UserId, PemCertificate) from server, verify them and add them to the chain. After that A must send a trustification request to server with a new encrypted signed AES key (this is done if and only if the trustification is running first time). The AES key and trustification fact is also saved to the chain. Now can A send blob messages to B, but they are not delivered until B trustificate A. Even if server push them to B, B refuse to read them.
 
 #### AES key
-AES keys are generated using pseudorandom number generator. They have lenght 32 bytes.
+AES keys are generated using pseudorandom number generator. They have lenght 32 bytes. (256 bites)
 #### AES encryption
+AES encryption **doesn't use [convention](https://github.com/stastnypremysl/Chatovatko/wiki/Encoding)** everything is written to stream in raw form. 
+
+AES blocksize is 128 bites and salt lenght is 16 bytes. 
+##### Encryption
+##### Decryption
 #### RSA encryption, decryption and signing
 RSA encryption, decryption and signing is mainly use for sharing AES keys. The procedure will be descriped using streams. It is using this [convention](https://github.com/stastnypremysl/Chatovatko/wiki/Encoding).
 
