@@ -12,7 +12,7 @@ A must download information about B (UserName, UserId, PemCertificate) from serv
 #### AES key
 AES keys are generated using pseudorandom number generator. They have lenght 32 bytes. (256 bites) This is **not raw form** used by AES algorithm. AES key used by algorithm will be always explicatly marked as raw AES key.
 #### AES encryption
-AES encryption **doesn't use the [convention](https://github.com/stastnypremysl/Chatovatko/wiki/Encoding)** everything is written to stream in raw form. 
+AES encryption **doesn't use the [convention](https://github.com/stastnypremysl/Chatovatko/wiki/Encoding)**. Everything is written to stream in raw form. 
 
 AES blocksize is 128 bites and salt lenght is 16 bytes. Algorithm is using [RFC 2898](https://www.ietf.org/rfc/rfc2898.txt) convension to derive IV and raw AES key (1000 iterations). AES is set to use CBC.
 ##### Encryption
