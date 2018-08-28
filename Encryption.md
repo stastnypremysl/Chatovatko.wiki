@@ -7,7 +7,7 @@ Each user has its own chain of [blob messages](https://github.com/stastnypremysl
 ### Trustification
 Let's have user A and B. A and B haven't communicated on server to each other, but they would like to send messages. Only actions of A are descripted, but B must do analogically the same 
 
-A must download information about B (UserName, UserId, PemCertificate) from server, verify them and add them to the chain. After that A must send trustification request to server with new wncrypted signed AES key (this is done if and only if the trustification is running first time).
+A must download information about B (UserName, UserId, PemCertificate) from server, verify them and add them to the chain. After that A must send a trustification request to server with a new encrypted signed AES key (this is done if and only if the trustification is running first time). The AES key and trustification fact is also saved to the chain. Now can A send blob messages to B, but they are not delivered until B trustificate A. Even if server push them to B, B refuse to read them.
 
 #### AES key - RSA encryption and signing
 #### AES encryption
@@ -21,5 +21,5 @@ When server provides bad ClientId, there can be conflicts in MessagesThreadId be
 All AES keys are encrypted by receiver's X509 certificate and signed by sender's X509 certificate. It means, the server is not able to falsificate them. The only thing, it can really do, is a denial of sending it to client.
 #### Informations about searched user (UserId, UserName, PemCertificate)
 This is the most vulnerable place. Server sends informations about searched user and client must decide about validity of received certificate. Once user decide to trust downloaded information, it is saved as blob message to the chain.
-#### Blob messages (SenderId, PublicId, content)
+#### Blob messages (SenderId, PublicId, Priority, content)
 ### Client upload analysis
