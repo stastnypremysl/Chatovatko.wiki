@@ -21,6 +21,7 @@ Let's have AES key (`byte[]`). We make its sign using SHA-256 hash and Pkcs1 pad
 First, S is written to stream and after that E.
 
 ##### DecryptAndVerify
+S and E are read from stream. S is verified and exception is thrown, if there is an error. E is decrypted and returned.
 
 ### Client download analysis
 For prove of security, we must analyse which informations client downloads, and argue about its safety.
