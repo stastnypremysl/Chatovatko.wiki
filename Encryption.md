@@ -4,8 +4,13 @@ The first security layer is descriped in [Protocol documentation](https://github
 
 ## Second security layer
 Each user has its own chain of [blob messages](https://github.com/stastnypremysl/Chatovatko/wiki/Blob-messages), which is encrypted on server by various AES keys. (each sender has its own AES key) Once blob messages are downloaded, they are decrypted and saved to local database. The blob messages can contain the AES key itself to ensure their readability of future blob messages in chain.
-### Trustification analysis
+### Trustification
+Let's have user A and B. A and B haven't communicated on server to each other, but they would like to send messages. Only actions of A are descripted, but B must do analogically the same 
 
+A must download information about B (UserName, UserId, PemCertificate) from server, verify them and add them to the chain. After that A must send trustification request to server with new wncrypted signed AES key (this is done if and only if the trustification is running first time).
+
+#### AES key - RSA encryption and signing
+#### AES encryption
 ### Client download analysis
 For prove of security, we must analyse which informations client downloads, and argue about its safety.
 #### Client's UserName and UserId
