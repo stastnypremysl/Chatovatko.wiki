@@ -27,7 +27,7 @@ The blob message can be send to anyone, who is trusted by your client, but it wi
 There are 2 types of AES keys for each user. For sending and for receiving. Generated keys are encrypted and signed by RSA and sended to server. After that, they are downloaded by receiver.
 
 ## Security
-Application provides 2 security layers. The first one is provided by server-client autentication, authorization and connection encryption. But even if the first one fails (for example by secret server misuse), the architecture of application guarantee security. See [Encryption](https://github.com/stastnypremysl/Chatovatko/wiki/Encryption) for details.
+Application provides 2 security layers. The first one is provided by server-client autentication, authorization and connection encryption. But even if the first one fails (for example by secret server misuse), the architecture of application guarantee security and privacy. See [Encryption](https://github.com/stastnypremysl/Chatovatko/wiki/Encryption) for details.
 
 ## Remarks
 All Json serializations are made by [Json.NET](https://www.newtonsoft.com/jsonschema/help/html/Introduction.htm). See their documentation for details please.
