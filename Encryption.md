@@ -12,7 +12,7 @@ A must download information about B (UserName, UserId, PemCertificate) from serv
 #### AES key
 AES keys are generated using pseudorandom number generator. They have lenght 32 bytes. (256 bites)
 #### AES encryption
-AES encryption **doesn't use [convention](https://github.com/stastnypremysl/Chatovatko/wiki/Encoding)** everything is written to stream in raw form. 
+AES encryption **doesn't use the [convention](https://github.com/stastnypremysl/Chatovatko/wiki/Encoding)** everything is written to stream in raw form. 
 
 AES blocksize is 128 bites and salt lenght is 16 bytes. 
 ##### Encryption
