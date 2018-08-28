@@ -12,4 +12,4 @@ First of all, the number of bytes to receive is sended (`int`) and after it byte
 All strings are encoded to UTF-8 and then send as `byte[]`.
 
 ### Write class as Json
-All Json serializations are made by [Json.NET](https://www.newtonsoft.com/jsonschema/help/html/Introduction.htm). See their documentation for details please.
+All Json serializations are made by [Json.NET](https://www.newtonsoft.com/jsonschema/help/html/Introduction.htm). See their documentation for details.
