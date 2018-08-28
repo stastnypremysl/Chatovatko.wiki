@@ -12,12 +12,12 @@ A must download information about B (UserName, UserId, PemCertificate) from serv
 #### AES key
 AES keys are generated using pseudorandom number generator. They have lenght 32 bytes. (256 bites) This is **not raw form** used by AES algorithm. AES key used by algorithm will be always explicatly marked as raw AES key.
 #### AES encryption
-AES encryption **doesn't use the [convention](https://github.com/stastnypremysl/Chatovatko/wiki/Encoding)**. Everything is written to stream in raw form. 
+AES encryption is mainly used for transfering blob messages. AES encryption **doesn't use the [convention](https://github.com/stastnypremysl/Chatovatko/wiki/Encoding)**. Everything is written to stream in raw form. 
 
-AES blocksize is 128 bites and salt lenght is 16 bytes. Algorithm is using [RFC 2898](https://www.ietf.org/rfc/rfc2898.txt) convension to derive IV and raw AES key (1000 iterations). AES is set to use CBC.
-##### Encryption
+AES blocksize is 128 bites and salt lenght is 16 bytes. Algorithm is using [RFC 2898](https://www.ietf.org/rfc/rfc2898.txt) convension to derive IV and raw AES key (1000 iterations). AES is set to use CBC. Salt is always generated using pseudorandom generator.
 
-##### Decryption
+First 16 bytes of encrypted byte[] are always salt bytes. The rest is the result of AES algorithm.
+
 #### RSA encryption, decryption and signing
 RSA encryption, decryption and signing is mainly use for sharing AES keys. The procedure will be descriped using streams. It is using this [convention](https://github.com/stastnypremysl/Chatovatko/wiki/Encoding).
 
