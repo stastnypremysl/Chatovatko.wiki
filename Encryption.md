@@ -9,8 +9,19 @@ Let's have user A and B. A and B haven't communicated on server to each other, b
 
 A must download information about B (UserName, UserId, PemCertificate) from server, verify them and add them to the chain. After that A must send a trustification request to server with a new encrypted signed AES key (this is done if and only if the trustification is running first time). The AES key and trustification fact is also saved to the chain. Now can A send blob messages to B, but they are not delivered until B trustificate A. Even if server push them to B, B refuse to read them.
 
-#### AES key - RSA encryption and signing
+#### AES key
+AES keys are generated using pseudorandom number generator. They have lenght 32 bytes.
 #### AES encryption
+#### RSA encryption, decryption and signing
+RSA encryption, decryption and signing is mainly use for sharing AES keys. The procedure will be descriped using streams. It is using this [convention](https://github.com/stastnypremysl/Chatovatko/wiki/Encoding).
+
+##### EncryptAndSign
+Let's have AES key (`byte[]`). We make its sign using SHA-256 hash and Pkcs1 padding (S) and encrypt it using OaepSHA256 padding (E). S is evidently made using sender's certificate and E using receiver's certificate.
+
+First, S is written to stream and after that E.
+
+##### DecryptAndVerify
+
 ### Client download analysis
 For prove of security, we must analyse which informations client downloads, and argue about its safety.
 #### Client's UserName and UserId
