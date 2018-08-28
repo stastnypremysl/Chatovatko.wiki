@@ -4,7 +4,7 @@ The first security layer is descriped in [Protocol documentation](https://github
 
 ## Second security layer
 ### Server-client transsmision analysis
-For prove of security, we must analyse, which informations client downloads and argue about its safety.
+For prove of security, we must analyse which informations client downloads, and argue about its safety.
 #### Client's UserName and UserId
 #### Client's ClientId
 #### AES keys
