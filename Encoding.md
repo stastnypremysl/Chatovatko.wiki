@@ -8,5 +8,7 @@ All basic trasmission functions are implemented in `Premy.Chatovatko.Libs.DataTr
 ### Write byte[]
 First of all, the number of bytes to receive is sended (`int`) and after it bytes itself.
 
-### Write string /json/
+### Write string
 All strings are encoded to UTF-8 and then send as `byte[]`.
+
+### Write class as Json
