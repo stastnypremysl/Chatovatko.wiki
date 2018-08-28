@@ -18,7 +18,7 @@ For purely technical reasons server keeps database of clients and which messages
 ## Client
 Client gets and save almost all information to server in form of encrypted blob messages. Server never know, what they are about.
 
-When client connects, all blob messages are **chronologically** downloaded and parsed. Almost all changes generates new blob message, which is self-sended and sended to receiver (if there is some).
+When client connects, all blob messages are **chronologically** downloaded and parsed. Lets call ordered blob messages chain. Almost all changes generates new blob message, which is self-sended and sended to receiver (if there is some).
 
 Blob messages has 2 ids. One private and one public (on the server). Most of them can be deleted, but some of them are "chaining", and can't be deleted without risking data consistency.
 
