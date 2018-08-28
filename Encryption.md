@@ -12,5 +12,6 @@ When server provides bad ClientId, there can be conflicts in MessagesThreadId be
 #### AES keys
 All AES keys are encrypted by receiver's X509 certificate and signed by sender's X509 certificate. It means, the server is not able to falsificate them. The only thing, it can really do, is deny to send it to client.
 #### Informations about searched user (UserId, UserName, PemCertificate)
-
+This is the most vulnerable place. Server sends informations about searched user and client must decide about validity of received certificate. Once user decide to trust downloaded information, it is saved as blob message to the chain.
 #### Blob messages (SenderId, PublicId, content)
+
