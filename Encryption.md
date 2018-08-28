@@ -6,7 +6,11 @@ The first security layer is descriped in [Protocol documentation](https://github
 ### Server-client transsmision analysis
 For prove of security, we must analyse which informations client downloads, and argue about its safety.
 #### Client's UserName and UserId
+These informations are used only if client connects first time. If bad UserName is provided by server, nothing really bad happens. If server provides bad UserId, client works as the new account is created.
 #### Client's ClientId
+When server provides bad ClientId, there can be conflicts in MessagesThreadId between two different clients. So client stops working, but no real security risk at all.
 #### AES keys
+All AES keys are encrypted by receiver's X509 certificate and signed by sender's X509 certificate. It means, the server is not able to falsificate them. It can only deny to send it to you.
 #### Informations about searched user (UserId, UserName, PemCertificate)
+
 #### Blob messages (SenderId, PublicId, content)
