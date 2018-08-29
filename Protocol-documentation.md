@@ -3,7 +3,8 @@ Application uses 3 different protocols.
 
 ## Common attributes
  
-All protocols uses this [convension](https://github.com/stastnypremysl/Chatovatko/wiki/Encoding).
+All protocols uses this [convension](https://github.com/stastnypremysl/Chatovatko/wiki/Encoding). In the same place you can find Json convention.
+
 In `Premy.Chatovatko.Libs.DataTransmission.JsonModels.*` you can find a few classes, which are serialized into Json and send between Client and Server.
 
 
@@ -12,7 +13,7 @@ Please keep in mind, that TLS 1.2 handshake implemented in .NET Core authenticat
 ## InfoService protocol
 This protocol is for sending basic information about server to unregistered client.
 
-Client opens an unencrypted TCP tunnel at port `8470`. Then server sends basic information in Json class and closes the connection.
+Client opens an unencrypted TCP tunnel at port `8470`. Then server sends basic information `{String name, String PublicCertificate, Boolean PasswordRequired}` and closes the connection. `PublicCertificate` is catanated `pem` certificate file of server.
 
 ## Godot protocol
 This is the main protocol of the application.
