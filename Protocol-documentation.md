@@ -22,7 +22,9 @@ First of all, a client opens the TCP tunnel at port `8471` TLS 1.2 handshake is 
 
 Now, the client and server are authenticated. Server verifies if the public certificate has been already registred to server and if not, it tries to register the user. The server also register the new client when is connected first time. (it won't send any ClientId) When an error occures, it is send back to user and the connection is terminated. `{String? Errors, Boolean Succeeded}`
 
-If everything is ok, the server sends back informations about the client and the user. `{Boolean NewUser, Boolean Succeeded, Number? UserId, String? UserName, String? Errors, Number? ClientId, String? SelfAesKey}`
+If everything is ok, the server sends back informations about the client and the user. `{Boolean NewUser, Boolean Succeeded, Number UserId, String UserName, String? Errors, Number ClientId, String? SelfAesKey}`
+
+`SelfAesKey` is encoded AesKey by base64 and is sended iff new `ClientId` is generated. New `ClientId` is generated iff client has send none.
 
 After that client becomes a master of connection and can send these commands (`int`):
 ### TRUST_CONTACT
