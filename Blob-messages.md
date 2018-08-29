@@ -1,1 +1,1 @@
-This page hasn't been written yet.
+Please, read [Basic concepts of application](https://github.com/stastnypremysl/Chatovatko/wiki/Basic-concepts-of-application#client) before reading this.
