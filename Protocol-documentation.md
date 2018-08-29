@@ -38,8 +38,10 @@ Client sends user id (`int`) of user, who is wanted to be distrustificate.
 Client sends Json capsula with user id, user name or certificate hash in base64. `{Number? UserId, String? UserName, String? CertificateHash}` If found, server returns capsula with information about user. `{Number UserId, String UserName, String PemCertificate, Boolean Succeeded = true}` If not, server returns `{Boolean Succeeded = false}`
 ### PULL
 Client sends Json file with list of users, whose AES keys for receiving are wanted. `{Array AesKeysUserIds [Number]}` After that, server sends list of users, whose AES keys are available and will be sended, and list of meta blob messages (their public ids and sender ids). `{Array Messages[{Number PublicId, Number SenderId}], Array AesKeysUserIds[Number]}` Then the keys (`byte[]`) and blob messages (`byte[]`) are sended.
+
+Server always sends Messages ordered by priority desc, id asc.
 ### PUSH
-Client sends Json capsula with list of recepient user Ids of blob messages, which will be send, and public Ids of messages, which have to be deleted. The server deletes only messages, which are owned by client. After that, server receives blob messages. Finally, the server sends back the new public ids of pushed blob messages;
+Client sends Json capsula with list of recepient user Ids of blob messages, which will be send, and public Ids of messages, which have to be deleted. `{Array PushMessages[{Number RecepientId, Number Priority}], Array MessageToDeleteIds[Number]}` The server deletes only messages, which are owned by client. After that, server receives blob messages. (`byte[]`) Finally, the server sends back the new public ids of pushed blob messages. `{Array MessageIds[Number]}`
 ### END_CONNECTION
 After this command, the connection is terminated.
 
