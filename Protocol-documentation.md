@@ -28,10 +28,12 @@ If everything is ok, the server sends back informations about the client and the
 
 After that client becomes a master of connection and can send these commands (`int`):
 ### TRUST_CONTACT
-Client sends user id of user, who is wanted to be trustificate. 
+Client sends user id (`int`) of user, who is wanted to be trustificate. 
 When the client doesn't have saved AES key for sending, 1 (`int`) is sended, a new AES key is generated, encrypted and signed by public key of recepient and send to server by client. Otherwise 0 (`int`) is sended.
+
+If client sends new aes key even if server has it saved, server ignores it.
 ### UNTRUST_CONTACT
-Client sends user id of user, who is wanted to be distrustificate.
+Client sends user id (`int`) of user, who is wanted to be distrustificate.
 ### SEARCH_CONTACT
 Client sends Json capsula with user id, user name or certificate hash. Server returns capsula with information about user (if found).
 ### PULL
