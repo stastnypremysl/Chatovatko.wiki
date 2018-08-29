@@ -22,7 +22,7 @@ First 16 bytes of encrypted byte[] are always salt bytes. The rest is the result
 RSA encryption, decryption and signing is mainly use for sharing AES keys. The procedure will be descriped using streams. It is using this [convention](https://github.com/stastnypremysl/Chatovatko/wiki/Encoding).
 
 ##### EncryptAndSign
-Let's have AES key (`byte[]`). We make its sign using SHA-256 hash and Pkcs1 padding (S) and encrypt it using OaepSHA256 padding (E). S is evidently made using sender's certificate and E using receiver's certificate.
+Let's have AES key (`byte[]`). We make its sign using SHA-256 hash and Pkcs #1 padding (S) and encrypt it using Pkcs #1 padding (E). S is evidently made using sender's certificate and E using receiver's certificate.
 
 First, S is written to stream and after that E.
 
