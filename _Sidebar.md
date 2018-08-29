@@ -10,5 +10,4 @@
 1. [Encryption](https://github.com/stastnypremysl/Chatovatko/wiki/Encryption)
 1. [Server-side database](https://github.com/stastnypremysl/Chatovatko/wiki/Server-side-database)
 1. [Client-side database](https://github.com/stastnypremysl/Chatovatko/wiki/Client-side-database)
-1. [Offline post methods](https://github.com/stastnypremysl/Chatovatko/wiki/Offline-post-methods)
-1. [Online post methods](https://github.com/stastnypremysl/Chatovatko/wiki/Online-post-methods)
+1. [Client post methods](https://github.com/stastnypremysl/Chatovatko/wiki/Client-post-methods)
