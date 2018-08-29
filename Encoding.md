@@ -15,3 +15,5 @@ All strings are encoded to UTF-8 and then send as `byte[]`.
 All Json serializations are made by [Json.NET](https://www.newtonsoft.com/jsonschema/help/html/Introduction.htm). See their documentation for details.
 
 After serialization is done, the result is sended as string.
+
+### Json documentation convention
