@@ -9,6 +9,6 @@ This chapter is using the [encoding convention](https://github.com/stastnypremys
 * `MESSAGES_THREAD = 3` - `{String Name, Boolean Onlive, Boolean Archived, Number WithUserId, Number PublicId, Boolean DoOnlyDelete}`
 * `MESSAGES = 4`- `{Number MessageThreadId, String Text, String Time}`
 
-After that json is created by serialization and written to s. JsonCapsula can contain binary attachment. If so, 1 (`int`) is written to s and attachment (`byte[]`) after if. If not, 0 (`int`) is written to s.
+After that a json is created by serialization and written to s. JsonCapsula can contain binary attachment. If so, 1 (`int`) is written to s and attachment (`byte[]`) after it. If not, 0 (`int`) is written to s.
 
 Finally, the content of s is encrypted by AES using the [encryption convention](https://github.com/stastnypremysl/Chatovatko/wiki/Encryption).
