@@ -18,11 +18,11 @@ Client opens an unencrypted TCP tunnel at port `8470`. Then server sends basic i
 ## Godot protocol
 This is the main protocol of the application.
 
-First of all, a client opens the TCP tunnel at port `8471` TLS 1.2 handshake is initiated and server autheticated. Then the server receives Json capsula `{String? UserName, String PemCertificate, Number? ClientId, String? ServerPassword}`, generates 32 random bytes, encrypt them using the client's public key a sends them to the client. The client sends decrypted bytes back and the server verifies the sequence. If the sequance is not equal, the server sends back Json with error and closes the connection. `{String? Errors, Boolean Succeeded}` Server can also verify password, if required.
+First of all, a client opens the TCP tunnel at port `8471` TLS 1.2 handshake is initiated and server autheticated. Then the server receives Json capsula `{String? UserName, String PemCertificate, Number? ClientId, String? ServerPassword}`, generates 32 random bytes, encrypt them using the client's public key a sends them to the client. The client sends decrypted bytes back and the server verifies the sequence. If the sequance is not equal, the server sends back Json with error and closes the connection. `{String? Errors, Boolean Succeeded = false}` Server can also verify password, if required.
 
-Now, the client and server are authenticated. Server verifies if the public certificate has been already registred to server and if not, it tries to register the user. The server also register the new client when is connected first time. (it won't send any ClientId) When an error occures, it is send back to user and the connection is terminated. `{String? Errors, Boolean Succeeded}`
+Now, the client and server are authenticated. Server verifies if the public certificate has been already registred to server and if not, it tries to register the user. The server also register the new client when is connected first time. (it won't send any ClientId) When an error occures, it is send back to user and the connection is terminated. `{String? Errors, Boolean Succeeded = false}`
 
-If everything is ok, the server sends back informations about the client and the user. `{Boolean NewUser, Boolean Succeeded, Number UserId, String UserName, String? Errors, Number ClientId, String? SelfAesKey}`
+If everything is ok, the server sends back informations about the client and the user. `{Boolean NewUser, Boolean Succeeded = true, Number UserId, String UserName, String? Errors, Number ClientId, String? SelfAesKey}`
 
 `SelfAesKey` is encoded AesKey by base64 and is sended iff new `ClientId` is generated. New `ClientId` is generated iff client has send none.
 
@@ -35,7 +35,7 @@ If client sends new aes key even if server has it saved, server ignores it.
 ### UNTRUST_CONTACT
 Client sends user id (`int`) of user, who is wanted to be distrustificate.
 ### SEARCH_CONTACT
-Client sends Json capsula with user id, user name or certificate hash. Server returns capsula with information about user (if found).
+Client sends Json capsula with user id, user name or certificate hash in base64. `{Number? UserId, String? UserName, String? CertificateHash}` If found, server returns capsula with information about user. `{Number UserId, String UserName, String PemCertificate, Boolean Succeeded = true}` If not, server returns `{Boolean Succeeded = false}`
 ### PULL
 Client sends Json file with list of users, whose AES keys for receiving are wanted. After that, server sends list of users, whose AES keys are available and will be sended, and list of meta blob messages (their public ids and sender ids). Then the keys and blob messages are sended.
 ### PUSH
