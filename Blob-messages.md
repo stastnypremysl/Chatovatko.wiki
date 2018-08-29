@@ -11,4 +11,4 @@ This chapter is using the (encoding convention)[https://github.com/stastnypremys
 
 After that json is created by serialization and written to s. JsonCapsula can contain binary attachment. If so, 1 (`int`) is written to s and attachment (`byte[]`) after if. If not, 0 (`int`) is written to s.
 
-Finally, the content of s is encrypted by AES using the[encryption convention](https://github.com/stastnypremysl/Chatovatko/wiki/Encryption).
+Finally, the content of s is encrypted by AES using the [encryption convention](https://github.com/stastnypremysl/Chatovatko/wiki/Encryption).
