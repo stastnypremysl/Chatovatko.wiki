@@ -32,6 +32,10 @@ S and E are read from stream. S is verified and exception is thrown, if there is
 ##### Pure encrypt and decrypt
 There are implemented pure encrypt and decrypt functions using OaepSHA256 padding. They are used during server-client authentication.
 
+#### Certificate hashing
+Certificates are always hashed by SHA-256 in pem format. 
+First line is "-----BEGIN CERTIFICATE-----\n", two last lines are "-----END CERTIFICATE-----\n" and after every 76 chars of Base64 code is inserted line break. 
+
 ### Client download analysis
 For prove of security, we must analyse which informations client downloads, and argue about its safety.
 #### Client's UserName and UserId
