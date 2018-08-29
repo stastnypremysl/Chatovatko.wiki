@@ -1,3 +1,4 @@
+## Stream convention
 This is the convention about writing primitive type to `stream`. Protocol and blob messages always use it. There are some situations in program, when other convensions are used, but they will be explicitally signed in documentation. The convention uses always little endian.
 
 All basic trasmission functions are implemented in `Premy.Chatovatko.Libs.DataTransmission`.
@@ -16,6 +17,7 @@ All Json serializations are made by [Json.NET](https://www.newtonsoft.com/jsonsc
 
 After serialization is done, the result is sended as string.
 
+## Documentation convention
 ### Json documentation convention
 `{}` means an json object. `{String theName, String theSecondName = "blabla"}` means an object contain string named "theName" and string named "theSecondName". "theSecondName" must be "blabla". Analogically the same Boolean and Number.
 
