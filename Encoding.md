@@ -17,3 +17,6 @@ All Json serializations are made by [Json.NET](https://www.newtonsoft.com/jsonsc
 After serialization is done, the result is sended as string.
 
 ### Json documentation convention
+`{}` means an object. `{String theName, String theSecondName}` means an object contain string named "theName" and string named "theSecondName". Analogically the same Boolean and Number.
+
+`theName [{Number a}]` means, that theName is an array of `{Number a}` objects.
