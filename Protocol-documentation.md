@@ -18,9 +18,11 @@ Client opens an unencrypted TCP tunnel at port `8470`. Then server sends basic i
 ## Godot protocol
 This is the main protocol of the application.
 
-First of all, a client opens the TCP tunnel at port `8471` TLS 1.2 handshake is initiated and server autheticated. Then the server receives Json capsula with client's public certificate and other possible useful informations (like username), generates 32 random bytes, encrypt them using the client's public key a sends them to the client. The client sends decrypted bytes back and the server verifies the sequence. If the sequance is not equal, the server sends back Json with error and closes the connection. Server can also verify password, if required.
+First of all, a client opens the TCP tunnel at port `8471` TLS 1.2 handshake is initiated and server autheticated. Then the server receives Json capsula `{String? UserName, String PemCertificate, Number? ClientId, String? ServerPassword}`, generates 32 random bytes, encrypt them using the client's public key a sends them to the client. The client sends decrypted bytes back and the server verifies the sequence. If the sequance is not equal, the server sends back Json with error and closes the connection. `{String? Errors, Boolean Succeeded}` Server can also verify password, if required.
 
-Now, the client and server are authenticated. Server verifies if the public certificate has been already registred to server and if not, it tries to register the user. The server also register the new client when is connected first time. When an error occures, it is send back to user and the connection is terminated. If everything is ok, the server sends back informations about the client and the user. (like client id, user id, user name,...)
+Now, the client and server are authenticated. Server verifies if the public certificate has been already registred to server and if not, it tries to register the user. The server also register the new client when is connected first time. (it won't send any ClientId) When an error occures, it is send back to user and the connection is terminated. `{String? Errors, Boolean Succeeded}`
+
+If everything is ok, the server sends back informations about the client and the user. `{Boolean NewUser, Boolean Succeeded, Number? UserId, String? UserName, String? Errors, Number? ClientId, String? SelfAesKey}`
 
 After that client becomes a master of connection and can send these commands (`int`):
 ### TRUST_CONTACT
