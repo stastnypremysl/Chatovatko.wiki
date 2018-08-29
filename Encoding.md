@@ -25,4 +25,4 @@ After serialization is done, the result is sended as string.
 
 `String?/Array?/... theName` means, that theName is optional.
 
-DateTimes are written in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) convention.
+DateTimes are written in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) convention. `byte[]` are saved as base64 strings.
