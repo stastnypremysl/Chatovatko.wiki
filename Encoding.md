@@ -24,3 +24,5 @@ After serialization is done, the result is sended as string.
 `Array theName [{Number a}]` means, that theName is an array of `{Number a}` objects.
 
 `String?/Array?/... theName` means, that theName is optional.
+
+DateTimes are written in [ISO 8601](https://en.wikipedia.org/wiki/ISO_8601) convention.
