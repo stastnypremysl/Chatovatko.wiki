@@ -1,6 +1,6 @@
 Server-side database uses `MySql 14`.
 ***
-![Image loading failed](https://github.com/stastnypremysl/Chatovatko/raw/master/sql/schemaExports/server.png)
+![(Image loading failed)](https://github.com/stastnypremysl/Chatovatko/raw/master/sql/schemaExports/server.png)
 Server-side database EER diagram
 ***
 ## Table description
